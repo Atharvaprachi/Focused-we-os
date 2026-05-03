@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>studentOS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="desktop" class="desktop">
+  <div class="topbar">
+    <b>studentOS</b>
+    <span id="clock"></span>
+    <button onclick="toggleTheme()">Theme</button>
+  </div>
+
+  <div class="icons">
+    <div class="icon" onclick="openApp('notes')">📑 My Notes</div>
+    <div class="icon" onclick="openApp('timer')">⏰ Study Clock</div>
+    <div class="icon" onclick="openApp('tasks')">✅ To-do</div>
+  </div>
+
+  <div id="notes" class="window hidden">
+    <div class="bar" onmousedown="dragStart(event,'notes')">
+      Notes <button onclick="closeApp('notes')">X</button>
+    </div>
+    <textarea id="noteArea" placeholder="Write notes..."></textarea>
+    <button onclick="saveNotes()">Save</button>
+    <button onclick="clearNotes()">Clear</button>
+  </div>
+
+  <div id="timer" class="window hidden">
+    <div class="bar" onmousedown="dragStart(event,'timer')">
+      Timer <button onclick="closeApp('timer')">X</button>
+    </div>
+    <h1 id="time">00:00</h1>
+    <button onclick="startTimer()">Start</button>
+    <button onclick="stopTimer()">Stop</button>
+    <button onclick="resetTimer()">Reset</button>
+  </div>
+
+  <div id="tasks" class="window hidden">
+    <div class="bar" onmousedown="dragStart(event,'tasks')">
+      Tasks <button onclick="closeApp('tasks')">X</button>
+    </div>
+    <input id="taskInput" placeholder="Add task">
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList"></ul>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
